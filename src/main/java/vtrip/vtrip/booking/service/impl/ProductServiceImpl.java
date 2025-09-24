@@ -8,6 +8,9 @@ import vtrip.vtrip.booking.service.ProductService;
 import org.springframework.data.domain.*;
 import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Service;
+import org.springframework.cache.annotation.Cacheable;
+import org.springframework.cache.annotation.CacheEvict;
+import org.springframework.cache.annotation.CachePut;
 
 import jakarta.persistence.criteria.Predicate;
 import java.util.ArrayList;
@@ -24,6 +27,8 @@ public class ProductServiceImpl implements ProductService {
     }
 
     @Override
+    @CachePut(cacheNames = "productById", key = "#result.id")
+    @CacheEvict(cacheNames = "productSearch", allEntries = true)
     public ProductDto createProduct(final ProductRequest request) {
         final Product product = new Product();
         product.setSku(request.getSku());
@@ -36,6 +41,7 @@ public class ProductServiceImpl implements ProductService {
     }
 
     @Override
+    @Cacheable(cacheNames = "productById", key = "#id")
     public ProductDto getProductById(final Long id) {
         final Product product = productRepository.findById(id)
                 .orElseThrow(() -> new IllegalArgumentException("Product not found"));
@@ -43,6 +49,10 @@ public class ProductServiceImpl implements ProductService {
     }
 
     @Override
+    @Cacheable(
+            cacheNames = "productSearch",
+            key = "T(java.util.Objects).toString(#name)+'|'+T(java.util.Objects).toString(#description)+'|'+#pageable.pageNumber+'|'+#pageable.pageSize+'|'+T(java.util.Objects).toString(#pageable.sort)"
+    )
     public Page<ProductDto> searchProduct(final String name,
                                           final String description,
                                           final Pageable pageable) {

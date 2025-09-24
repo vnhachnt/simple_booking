@@ -13,10 +13,10 @@ spring:
         nodes: redis.cache.dev.cloudhms.io:6379
       host: redis.cache.dev.cloudhms.io
       port: 6379
-      keyPrefix: 'vtrip-project-template:'
+      keyPrefix: "vtrip-project-template:"
   kafka:
     retry-period-second: 3
-    prefix-key: 'dev'
+    prefix-key: "dev"
     consume-topics:
       kafka_topic_ops_front_office_reservation: dev_kafka_topic_ops_front_office_reservation
       kafka_topic_ops_front_office_reservation_update: dev_kafka_topic_ops_front_office_reservation_update
@@ -65,7 +65,7 @@ spring:
     source-type: postgresql
     postgresql:
       write:
-#        host: postgres-1-writer.db.dev.hulk.cloudhms.io
+        #        host: postgres-1-writer.db.dev.hulk.cloudhms.io
         host: localhost
         port: 5432
         database: staging
@@ -76,19 +76,17 @@ spring:
         idle-timeout: 300000
         connection-timeout: 30000
         maximum-pool-size: 10
-#        schema: template
+      #        schema: template
       read:
-#        host: postgres-1-reader.db.dev.hulk.cloudhms.io
+        #        host: postgres-1-reader.db.dev.hulk.cloudhms.io
         host: localhost
         port: 5432
         database: staging
         username: postgres
         password: postgres
         pool-name: read
-#        schema: template
+        #        schema: template
         read-only: true
   jpa:
     open-in-view: false
     show-sql: true
-
-

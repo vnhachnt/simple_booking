@@ -1,0 +1,27 @@
+[
+  { "key": "app_name1", "value": "simple-booking" },
+
+  {
+    "key": "spring_datasource_url",
+    "value": "jdbc:postgresql://localhost:5432/staging"
+  },
+  { "key": "spring_datasource_username", "value": "postgres" },
+  { "key": "spring_datasource_password", "value": "postgres" },
+
+  { "key": "spring_jpa_hibernate_ddl-auto", "value": "update" },
+  { "key": "spring_jpa_show-sql", "value": "true" },
+
+  { "key": "spring_data_redis_host", "value": "localhost" },
+  { "key": "spring_data_redis_port", "value": "6379" },
+
+  { "key": "spring_kafka_bootstrap-servers", "value": "localhost:9092" },
+
+  {
+    "key": "kafka_topic.sample_consume_topic",
+    "value": "booking.consumer.sample"
+  },
+  {
+    "key": "kafka_topic_ops_transaction_account_transaction_account_create",
+    "value": "booking.producer.sample"
+  }
+]

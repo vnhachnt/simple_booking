@@ -9,12 +9,15 @@ import org.junit.jupiter.api.Test;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.MockitoAnnotations;
+import org.springframework.data.domain.*;
+import org.springframework.data.jpa.domain.Specification;
 
 import java.math.BigDecimal;
+import java.util.List;
 import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.*;
-import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.*;
 import static org.mockito.Mockito.*;
 
 class ProductServiceImplTest {
@@ -84,5 +87,28 @@ class ProductServiceImplTest {
         when(productRepository.findById(999L)).thenReturn(Optional.empty());
 
         assertThrows(RuntimeException.class, () -> productService.getProductById(999L));
+    }
+
+    @Test
+    void testSearchProduct_ByNameAndDescription() {
+        Pageable pageable = PageRequest.of(0, 10, Sort.by("name").ascending());
+
+        Product p1 = new Product();
+        p1.setId(1L);
+        p1.setName("MacBook Pro");
+        p1.setSku("MBP");
+        p1.setDescription("Apple laptop");
+        p1.setPrice(new BigDecimal("2500.00"));
+        p1.setStock(2);
+
+        Page<Product> page = new PageImpl<>(List.of(p1), pageable, 1);
+
+        when(productRepository.findAll(any(Specification.class), eq(pageable))).thenReturn(page);
+
+        Page<ProductDto> result = productService.searchProduct("mac", "laptop", pageable);
+
+        assertEquals(1, result.getTotalElements());
+        assertEquals("MBP", result.getContent().get(0).getSku());
+        verify(productRepository, times(1)).findAll(any(Specification.class), eq(pageable));
     }
 }
