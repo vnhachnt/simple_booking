@@ -1,0 +1,2 @@
+org.springframework.boot.env.EnvironmentPostProcessor=common.lib.vtrip.infrastructure.datasource.properties.processor.ExternalConfigPostProcessor
+common.lib.vtrip.infrastructure.datasource.properties.mapper.IExternalConfigMappingProvider=vtrip.vtrip.booking.config.mapper.CustomExternalConfigMapping
