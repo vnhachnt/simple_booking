@@ -14,10 +14,10 @@ import java.util.Map;
 public class ReservationKafkaConsumer {
 
     @KafkaListener(
-            topics = "dev_kafka_topic_ops_front_office_reservation",
-            groupId = "dev_ops_transaction_account",
-            containerFactory="autoCommitListenerFactory",
-            concurrency = "3"
+            topics = "${spring.kafka.consume-topics.reservation:dev_kafka_topic_ops_front_office_reservation}",
+            groupId = "${spring.kafka.consumer.group-id:booking-local}",
+            containerFactory = "${spring.kafka.listener.factory.auto:autoCommitListenerFactory}",
+            concurrency = "${spring.kafka.concurrency.auto:1}"
     )
     public void consumeReservation(final Map<String, Object> message) {
         if (log.isInfoEnabled()) {
@@ -26,10 +26,10 @@ public class ReservationKafkaConsumer {
     }
 
     @KafkaListener(
-            topics = "dev_kafka_topic_ops_front_office_reservation_update",
-            groupId = "dev_ops_transaction_account",
-            containerFactory="manualCommitListenerFactory",
-            concurrency = "2"
+            topics = "${spring.kafka.consume-topics.reservation_update:dev_kafka_topic_ops_front_office_reservation_update}",
+            groupId = "${spring.kafka.consumer.group-id:booking-local}",
+            containerFactory = "${spring.kafka.listener.factory.manual:manualCommitListenerFactory}",
+            concurrency = "${spring.kafka.concurrency.manual:1}"
     )
     /*@RetryableTopic(
             attempts = "3",
