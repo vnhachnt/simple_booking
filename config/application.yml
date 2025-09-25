@@ -68,7 +68,7 @@ spring:
         #        host: postgres-1-writer.db.dev.hulk.cloudhms.io
         host: localhost
         port: 5432
-        database: staging
+        database: booking
         username: postgres
         password: postgres
         pool-name: write
@@ -81,7 +81,7 @@ spring:
         #        host: postgres-1-reader.db.dev.hulk.cloudhms.io
         host: localhost
         port: 5432
-        database: staging
+        database: booking
         username: postgres
         password: postgres
         pool-name: read
